@@ -2,6 +2,7 @@ package string;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.Locale;
 
 import static java.lang.IO.print;
@@ -31,6 +32,7 @@ import static java.lang.IO.println;
 // String replaceFirst(String target, String replacement) - заменяет лишь первое вхождение искомой подстроки
 // split(String regex) - превращает строку в массив, а с помощью передаваемого в метод разделителя redex, элементы разделяются
 // static join(String[] str, String regex) - из массива в строку
+//             (String... strs) varargs - Аргумент произвольной длины
 public class StringDemo {
 
     // поиск: Встречается ли в строке только одна подстрока
@@ -39,6 +41,18 @@ public class StringDemo {
         // в случае сравнения проблема в том что если 2 метода не найдут слово то получиться выражение -1 == -1
         // вывод "true", поэтому
         return number != -1 && number == initialString.lastIndexOf(str);
+    }
+
+
+    public void gradeBeautifier(String grades) {
+        String[] student = grades.split(";"); // реализуйте метод здесь
+
+        for(String str : student) {
+            String[] student1 = str.split(",");
+            StringBuilder stringBuilder = new StringBuilder(capitalize(student1[0]) + " " + capitalize(student1[1]) + " " + student1[2].toLowerCase() + " — ");
+            System.out.println(stringBuilder.toString());
+        }
+
     }
 
     // поиск в строке по началу
@@ -195,16 +209,19 @@ public class StringDemo {
         System.out.println(arraySrtSlash[2].equals("Николай Бездарев 3"));
         System.out.println(arraySrtSlash[3].equals("Анастасия Крунцова 4"));
 
-        // static join(String[] str, String join);
 
+        // static join(String[] str, String join), varargs
         String[] name = new String[]{
                 "Кот батончик",
                 "Хома Сапиенс",
                 "Жираф Мелман"
         };
 
-        String pets = String.join(",", name);
+        String pets = String.join(", ", name);
         System.out.println(pets);
+
+        String pets2 = String.join(", ", "Кот батончик", "Хома Сапиенс", "Жираф Мелман");
+        System.out.println(pets2);
 
 
     }
