@@ -33,6 +33,13 @@ import static java.lang.IO.println;
 // split(String regex) - превращает строку в массив, а с помощью передаваемого в метод разделителя redex, элементы разделяются
 // static join(String[] str, String regex) - из массива в строку
 //             (String... strs) varargs - Аргумент произвольной длины
+
+
+// ФОРМАТИРОВАНИЕ
+
+// String.format(String format, Object... args) - статический метод в него передаётся два аргумента, 1- образец для форматирования с метками преобразования (какой тип данных подставить
+//                                                                                                   2 - список значений
+
 public class StringDemo {
 
     // поиск: Встречается ли в строке только одна подстрока
@@ -223,6 +230,21 @@ public class StringDemo {
         String pets2 = String.join(", ", "Кот батончик", "Хома Сапиенс", "Жираф Мелман");
         System.out.println(pets2);
 
+
+        //  String.format(String format, Object... args)
+        String[] film = new String[]{"Обитель зла", "Остаться в живых", "Человек без души"};
+        // Вместо такой записи
+        String strOut = "Первый фильм " + film[0] + " Второй фильм " + film[1] + " Третий фильм " + film[2];
+        // Пишем такую
+        String strOutTrue = String.format("Первый фильм - %s, второй фильм - %s, третий фильм - %s", film[0], film[1], film[2]);
+
+        System.out.println(strOut);
+        System.out.println(strOutTrue);
+
+        // Либо сразу написать
+        System.out.printf("Первый фильм - %s, второй фильм - %s, третий фильм - %s", film[0], film[1], film[2]);
+
+        // System.out.printf и String.format - Они всего лишь передают форматируемую строку и аргументы в специальный класс Formatter.
 
     }
 }
