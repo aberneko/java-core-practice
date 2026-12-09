@@ -232,19 +232,59 @@ public class StringDemo {
 
 
         //  String.format(String format, Object... args)
-        String[] film = new String[]{"Обитель зла", "Остаться в живых", "Человек без души"};
-        // Вместо такой записи
-        String strOut = "Первый фильм " + film[0] + " Второй фильм " + film[1] + " Третий фильм " + film[2];
-        // Пишем такую
+        // System.out.printf и String.format - Они всего лишь передают форматируемую строку и аргументы в специальный класс Formatter.
+        String[] film = new String[]{"Обитель зла", "Остаться в живых", "Человек без души"}; // Вместо такой записи
+        String strOut = "Первый фильм " + film[0] + " Второй фильм " + film[1] + " Третий фильм " + film[2]; // Пишем такую
         String strOutTrue = String.format("Первый фильм - %s, второй фильм - %s, третий фильм - %s", film[0], film[1], film[2]);
-
         System.out.println(strOut);
         System.out.println(strOutTrue);
+        System.out.printf("Первый фильм - %s, второй фильм - %s, третий фильм - %s", film[0], film[1], film[2]);    // Либо сразу написать
+        System.out.println();
 
-        // Либо сразу написать
-        System.out.printf("Первый фильм - %s, второй фильм - %s, третий фильм - %s", film[0], film[1], film[2]);
+        // %s - строки
+        // %d - числа целые
+        // %f - числа с точкой
+        // %b - булевые значения
+        // %c - для символов
 
-        // System.out.printf и String.format - Они всего лишь передают форматируемую строку и аргументы в специальный класс Formatter.
+
+        // расположение строки по левому или правому краю
+
+        // Выравнивание по правому краю
+        String pizza = "Пицца, 1 шт., 310.50";
+        String tea = "Чай, 1 шт., 113.30";
+        int[] numbers = {1,2,3,4,5,6,7,8,9,10};
+        System.out.print(numbers[0]);
+        System.out.printf("%25s", pizza); //  унификации длины строки
+        System.out.println();
+        System.out.print(numbers[1]);
+        System.out.printf("%25s", tea);
+        System.out.println();
+
+        // Выравнивание по левому краю
+        // отрицательное
+        System.out.print(numbers[2]);
+        System.out.printf("%-25s", pizza); //  унификации длины строки
+        String discount = "-10%";
+        System.out.println(discount);
+        System.out.print(numbers[3]);
+        System.out.printf("%-25s", tea);
+        System.out.println(discount);
+
+
+        // максимальное и минимальное количество символов для выводимой строки;
+
+        // Целая часть — минимальное количество символов, дробная — максимальное.
+        System.out.printf("%1.12s", pizza);
+        System.out.println();
+        double price = 12345.6789;
+        System.out.printf("%2.2f", price); // можно задать количество символов после точки в дробях.
+
+
+
+
+        // количество символов после плавающей точки в дробных числах
+
 
     }
 }
